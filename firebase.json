@@ -1,0 +1,25 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "real-time-chatting-34d36",
+                    "appId": "1:460396098959:android:554e78ca67d6e67fdb87fa",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "real-time-chatting-34d36",
+                    "configurations": {
+                        "android": "1:460396098959:android:554e78ca67d6e67fdb87fa",
+                        "ios": "1:460396098959:ios:a7b05ef77f9d5e1fdb87fa",
+                        "macos": "1:460396098959:ios:a7b05ef77f9d5e1fdb87fa",
+                        "web": "1:460396098959:web:7f8d06c25fd31a96db87fa",
+                        "windows": "1:460396098959:web:e28542b658551960db87fa"
+                    }
+                }
+            }
+        }
+    }
+}

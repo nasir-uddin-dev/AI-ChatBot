@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "460396098959",
+    "project_id": "real-time-chatting-34d36",
+    "storage_bucket": "real-time-chatting-34d36.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:460396098959:android:554e78ca67d6e67fdb87fa",
+        "android_client_info": {
+          "package_name": "com.example.ai_chatbot_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcRG6VWOOxi1vTadyisRb41M3XMBoUzgU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
