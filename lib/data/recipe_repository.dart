@@ -34,6 +34,40 @@ class RecipeRepository {
     return _recipes!.singleWhere((r) => r.id == recipeId);
   }
 
+  static Future<void> addNewRecipe(Recipe newRecipe) async{
+    assert(_recipes != null, 'call init() first');
+    _recipes!.add(newRecipe);
+    await _saveRecipes();
+  }
+
+  static Future<void> updateRecipe(Recipe recipe) async{
+    assert(_recipes != null, 'call init() first');
+    final i = _recipes!.indexWhere((r) => r.id == recipe.id);
+    assert(i >= 0);
+    _recipes![i] = recipe;
+    await _saveRecipes();
+  }
+
+  static Future<void> deleteRecipe(Recipe recipe) async{
+    assert(_recipes != null, 'call init() first');
+    final removed = _recipes!.remove(recipe);
+    assert(removed);
+    await _saveRecipes();
+  }
+
+  static Future<void> _saveRecipes() async{
+    /// note: we're not saving to a file on the web; all recipes are in memory
+    /// for the sessions only
+    if(!kIsWeb){
+      final file = await _recipeFile;
+      final jsonString = jsonEncode(recipes.map((r) => r.toJson()).toList());
+      await file.writeAsString(jsonString);
+    }
+
+    /// notify listeners that the recipes have changed
+    items.value = [];
+    items.value = _recipes!;
+  }
   static Future<io.File> get _recipeFile async {
     final directory = await pp.getApplicationSupportDirectory();
     return io.File(path.join(directory.path, _fileName));
